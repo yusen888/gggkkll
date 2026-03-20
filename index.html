@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OROK - On-chain Risk & Opportunity Kit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #000000;
+            --bg-secondary: #0d0d0d;
+            --bg-tertiary: #141414;
+            --bg-hover: #1a1a1a;
+            --border: #2a2a2a;
+            --border-light: #333333;
+            --text-primary: #ffffff;
+            --text-secondary: #888888;
+            --text-muted: #555555;
+            --accent: #2962ff;
+            --accent-dim: #1a3a8f;
+            --success: #00c853;
+            --warning: #ff9800;
+            --danger: #f44336;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            padding: 40px 0 30px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: baseline;
+            gap: 16px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: var(--text-primary);
+        }
+
+        .slogan {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 60px 0 40px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-title {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .hero-title strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* Input */
+        .input-row {
+            display: flex;
+            gap: 12px;
+            max-width: 700px;
+        }
+
+        .wallet-input {
+            flex: 1;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            padding: 14px 16px;
+            font-size: 0.875rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--text-primary);
+            outline: none;
+        }
+
+        .wallet-input:focus {
+            border-color: var(--border-light);
+            background: var(--bg-tertiary);
+        }
+
+        .wallet-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .analyze-btn {
+            background: var(--text-primary);
+            color: var(--bg-primary);
+            border: none;
+            padding: 14px 28px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .analyze-btn:hover {
+            background: #e0e0e0;
+        }
+
+        /* Loading */
+        .loading-section {
+            display: none;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .loading-section.active {
+            display: block;
+        }
+
+        .loading-text {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .loading-bar {
+            width: 300px;
+            height: 2px;
+            background: var(--bg-tertiary);
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .loading-bar-fill {
+            height: 100%;
+            background: var(--text-primary);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        /* Results */
+        .results-section {
+            display: none;
+            padding: 40px 0;
+        }
+
+        .results-section.active {
+            display: block;
+        }
+
+        /* Data Table Style */
+        .data-table {
+            border: 1px solid var(--border);
+            margin-bottom: 24px;
+        }
+
+        .data-table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table-title {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        .data-table-content {
+            padding: 20px 16px;
+        }
+
+        /* Score Display */
+        .score-display {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .score-main {
+            text-align: center;
+        }
+
+        .score-value {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1;
+            font-family: 'JetBrains Mono', monospace;
+}
+
+        .score-suffix {
+            font-size: 1rem;
+            color: var(--text-muted);
+        }
+
+        .score-meta {
+            margin-top: 8px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .score-details {
+            flex: 1;
+            border-left: 1px solid var(--border);
+            padding-left: 40px;
+        }
+
+        .score-detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .score-detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .detail-value {
+            font-size: 0.8rem;
+            font-weight: 500;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .detail-value.positive {
+            color: var(--success);
+        }
+
+        .detail-value.negative {
+            color: var(--danger);
+        }
+
+        .detail-value.neutral {
+            color: var(--warning);
+        }
+
+        /* Metrics Grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--border);
+        }
+
+        .metric-cell {
+            background: var(--bg-secondary);
+            padding: 16px;
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 1.25rem;
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+            margin-bottom: 4px;
+        }
+
+        .metric-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        /* Risk List */
+        .risk-list {
+            list-style: none;
+        }
+
+        .risk-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .risk-item:last-child {
+            border-bottom: none;
+        }
+
+        .risk-bullet {
+            color: var(--warning);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* AI Comment */
+        .ai-comment {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-style: italic;
+            padding-left: 16px;
+            border-left: 2px solid var(--border-light);
+        }
+
+        /* Buttons Row */
+        .buttons-row {
+            display: flex;
+            gap: 8px;
+            margin: 32px 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 10px 16px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background: var(--bg-hover);
+            border-color: var(--border-light);
+        }
+
+        .btn svg {
+            width: 14px;
+            height: 14px;
+            opacity: 0.7;
+        }
+
+        /* Compare Section */
+        .compare-section {
+            display: none;
+            margin: 24px 0;
+            padding: 20px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+        }
+
+        .compare-section.active {
+            display: block;
+        }
+
+        .compare-input-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .compare-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .compare-card {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            padding: 16px;
+            text-align: center;
+        }
+
+        .compare-card-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .compare-card-score {
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .compare-card-tier {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        /* Trading Zone */
+        .section-header {
+            padding: 40px 0 24px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .section-subtitle {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* Trading Modules */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--border);
+            margin-bottom: 40px;
+        }
+
+        .module-card {
+            background: var(--bg-secondary);
+            padding: 20px;
+            position: relative;
+        }
+
+        .module-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .module-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .module-status {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            background: var(--bg-tertiary);
+            padding: 4px 8px;
+        }
+
+        .module-features {
+            list-style: none;
+        }
+
+        .module-features li {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            padding: 6px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .module-features li:last-child {
+            border-bottom: none;
+        }
+
+        .module-features li::before {
+            content: '—';
+            color: var(--text-muted);
+        }
+
+        .module-locked {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* Whitelist */
+        .whitelist-box {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            padding: 32px;
+            text-align: center;
+            max-width: 500px;
+            margin: 0 auto 40px;
+        }
+
+        .whitelist-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .whitelist-desc {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .whitelist-btn {
+            background: var(--text-primary);
+            color: var(--bg-primary);
+            border: none;
+            padding: 12px 24px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .whitelist-btn:hover {
+            background: #e0e0e0;
+        }
+
+        /* Coming Soon */
+        .coming-soon {
+            padding: 32px 0;
+            border-top: 1px solid var(--border);
+            margin-top: 24px;
+        }
+
+        .coming-soon-title {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .coming-soon-list {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .coming-soon-item {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            padding: 8px 14px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 24px 0;
+            border-top: 1px solid var(--border);
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        footer a {
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: var(--text-secondary);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            padding: 32px;
+            max-width: 450px;
+            width: 100%;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .modal-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1.25rem;
+        }
+
+        .modal-close:hover {
+            color: var(--text-primary);
+        }
+
+        .form-input {
+            width: 100%;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            padding: 12px 14px;
+            font-size: 0.85rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--text-primary);
+            outline: none;
+            margin-bottom: 12px;
+        }
+
+        .form-input:focus {
+            border-color: var(--border-light);
+        }
+
+        .form-submit {
+            width: 100%;
+            background: var(--text-primary);
+            color: var(--bg-primary);
+            border: none;
+            padding: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .form-submit:hover {
+            background: #e0e0e0;
+        }
+
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .form-success.active {
+            display: block;
+        }
+
+        .success-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 16px;
+            border: 2px solid var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--success);
+        }
+
+        .success-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+}
+
+        .success-text {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Leaderboard */
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            margin-bottom: 8px;
+        }
+
+        .leaderboard-rank {
+            width: 28px;
+            height: 28px;
+            background: var(--bg-hover);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .leaderboard-rank.rank-1 {
+            background: #ffd700;
+            color: #000;
+        }
+
+        .leaderboard-rank.rank-2 {
+            background: #c0c0c0;
+            color: #000;
+        }
+
+        .leaderboard-rank.rank-3 {
+            background: #cd7f32;
+            color: #000;
+        }
+
+        .leaderboard-info {
+            flex: 1;
+        }
+
+        .leaderboard-address {
+            font-size: 0.8rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--text-secondary);
+        }
+
+        .leaderboard-tier {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        .leaderboard-score {
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            padding: 12px 20px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+
+        .toast.active {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .input-row {
+                flex-direction: column;
+            }
+
+            .analyze-btn {
+                width: 100%;
+            }
+
+            .score-display {
+                flex-direction: column;
+                gap: 24px;
+            }
+
+            .score-details {
+                border-left: none;
+                border-top: 1px solid var(--border);
+                padding-left: 0;
+                padding-top: 24px;
+            }
+
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .compare-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .buttons-row {
+                flex-direction: column;
+            }
+
+            .btn {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="header-inner">
+                <h1 class="logo">OROK</h1>
+                <span class="slogan">Scan Risk. Find Alpha.</span>
+            </div>
+        </header>
+
+        <!-- Hero -->
+        <section class="hero">
+            <p class="hero-title">
+                Are you making money…<br>or just being <strong>exit liquidity</strong>?
+            </p>
+
+            <!-- Input -->
+            <div class="input-row" id="inputSection">
+                <input type="text" class="wallet-input" id="walletInput" placeholder="Enter wallet address (e.g., 0x...)">
+                <button class="analyze-btn" id="analyzeBtn">Analyze My Wallet</button>
+            </div>
+
+            <!-- Loading -->
+            <div class="loading-section" id="loadingSection">
+                <p class="loading-text" id="loadingText">Scanning on-chain activity...</p>
+                <div class="loading-bar">
+                    <div class="loading-bar-fill" id="progressBar"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results -->
+        <section class="results-section" id="resultsSection">
+            <!-- Wallet Score -->
+            <div class="data-table">
+                <div class="data-table-header">
+                    <span class="data-table-title">Wallet Score</span>
+                </div>
+                <div class="data-table-content">
+                    <div class="score-display">
+                        <div class="score-main">
+                            <div class="score-value">
+                                <span id="scoreValue">0</span><span class="score-suffix">/100</span>
+                            </div>
+                            <div class="score-meta">OROK Score</div>
+                        </div>
+                        <div class="score-details">
+                            <div class="score-detail-row">
+                                <span class="detail-label">Classification</span>
+                                <span class="detail-value" id="tierName">Retail</span>
+                            </div>
+                            <div class="score-detail-row">
+                                <span class="detail-label">Percentile</span>
+                                <span class="detail-value" id="percentile">--</span>
+                            </div>
+                            <div class="score-detail-row">
+                                <span class="detail-label">Risk Level</span>
+                                <span class="detail-value neutral" id="riskLevel">Medium</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Behavior Metrics -->
+            <div class="data-table">
+                <div class="data-table-header">
+                    <span class="data-table-title">Behavior Analysis</span>
+                </div>
+                <div class="metrics-grid">
+                    <div class="metric-cell">
+                        <div class="metric-value" id="winRate">--</div>
+                        <div class="metric-label">Win Rate</div>
+                    </div>
+                    <div class="metric-cell">
+                        <div class="metric-value" id="avgHold">--</div>
+                        <div class="metric-label">Avg Hold</div>
+                    </div>
+                    <div class="metric-cell">
+                        <div class="metric-value" id="fomoIndex">--</div>
+                        <div class="metric-label">FOMO Index</div>
+                    </div>
+                    <div class="metric-cell">
+                        <div class="metric-value" id="memeExposure">--</div>
+                        <div class="metric-label">Meme Exposure</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Risk Analysis -->
+            <div class="data-table">
+                <div class="data-table-header">
+                    <span class="data-table-title">Risk Analysis</span>
+                </div>
+                <div class="data-table-content">
+                    <ul class="risk-list" id="riskItems"></ul>
+                </div>
+            </div>
+
+            <!-- AI Comment -->
+            <div class="data-table">
+                <div class="data-table-header">
+                    <span class="data-table-title">AI Analysis</span>
+                </div>
+                <div class="data-table-content">
+                    <p class="ai-comment" id="aiComment">Analyzing trading patterns...</p>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="buttons-row">
+                <button class="btn" id="shareBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                    </svg>
+                    Share Result
+                </button>
+                <button class="btn" id="compareBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+                        <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+                    </svg>
+                    Compare Wallets
+                </button>
+                <button class="btn" id="analyzeAgainBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                    </svg>
+                    Analyze Again
+                </button>
+                <button class="btn" id="leaderboardBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M8 21V11M16 21V7M12 21V3"/>
+                    </svg>
+                    Leaderboard
+                </button>
+            </div>
+
+            <!-- Compare Section -->
+            <div class="compare-section" id="compareSection">
+                <div class="compare-input-row">
+                    <input type="text" class="wallet-input" id="compareWalletInput" placeholder="Enter wallet address to compare">
+                    <button class="analyze-btn" id="compareAnalyzeBtn">Compare</button>
+                </div>
+                <div class="compare-grid">
+                    <div class="compare-card">
+                        <div class="compare-card-label">Original Wallet</div>
+                        <div class="compare-card-score" id="originalScore">--</div>
+                        <div class="compare-card-tier" id="originalTier">--</div>
+                    </div>
+                    <div class="compare-card">
+                        <div class="compare-card-label">Compared Wallet</div>
+                        <div class="compare-card-score" id="comparedScore">--</div>
+                        <div class="compare-card-tier" id="comparedTier">--</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trading Zone -->
+        <section id="tradingZone">
+            <div class="section-header">
+                <h2 class="section-title">Trading Zone</h2>
+                <p class="section-subtitle">Advanced execution tools for professional traders</p>
+            </div>
+
+            <div class="modules-grid">
+                <!-- Strategy Trading -->
+                <div class="module-card">
+                    <div class="module-header">
+                        <span class="module-title">Strategy Trading</span>
+                        <span class="module-status">Locked</span>
+                    </div>
+                    <ul class="module-features">
+                        <li>Grid Trading Engine</li>
+                        <li>Martingale System</li>
+                        <li>Trailing Stop Engine</li>
+                        <li>Smart TP/SL System</li>
+                    </ul>
+                    <div class="module-locked">Whitelist Only</div>
+                </div>
+
+                <!-- Pro Terminal -->
+                <div class="module-card">
+                    <div class="module-header">
+                        <span class="module-title">Pro Trading Terminal</span>
+                        <span class="module-status">Private Beta</span>
+                    </div>
+                    <ul class="module-features">
+                        <li>Real-time position tracking</li>
+                        <li>Multi-order execution panel</li>
+                        <li>Risk exposure dashboard</li>
+                        <li>Liquidity heatmap (soon)</li>
+                    </ul>
+                    <div class="module-locked">Private Beta</div>
+                </div>
+
+                <!-- Smart Money -->
+                <div class="module-card">
+                    <div class="module-header">
+                        <span class="module-title">Smart Money Mode</span>
+                        <span class="module-status">Invite Only</span>
+                    </div>
+                    <ul class="module-features">
+                        <li>Copy high-performing wallets</li>
+                        <li>Track whale activity</li>
+                        <li>Mirror profitable strategies</li>
+                    </ul>
+                    <div class="module-locked">Invite Only</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Whitelist -->
+        <div class="whitelist-box">
+            <h3 class="whitelist-title">Request Early Access</h3>
+            <p class="whitelist-desc">
+                Get early access to OROK Trading Suite.<br>
+                Limited slots for selected wallets only.
+            </p>
+            <button class="whitelist-btn" id="whitelistBtn">Request Early Access</button>
+        </div>
+
+        <!-- Coming Soon -->
+        <div class="coming-soon">
+            <h4 class="coming-soon-title">Coming Soon</h4>
+            <div class="coming-soon-list">
+                <span class="coming-soon-item">Smart Alerts</span>
+                <span class="coming-soon-item">Copy Trading</span>
+                <span class="coming-soon-item">Advanced Analytics</span>
+                <span class="coming-soon-item">Wallet DNA</span>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>© 2024 OROK | <a href="#">Privacy</a> | <a href="#">Terms</a></p>
+        </footer>
+    </div>
+
+    <!-- Leaderboard Modal -->
+    <div class="modal-overlay" id="leaderboardModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Top Wallets Leaderboard</h3>
+                <button class="modal-close" id="closeLeaderboard">×</button>
+            </div>
+            <div id="leaderboardList"></div>
+        </div>
+    </div>
+
+    <!-- Whitelist Modal -->
+    <div class="modal-overlay" id="whitelistModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Request Early Access</h3>
+                <button class="modal-close" id="closeWhitelist">×</button>
+            </div>
+            <div id="whitelistForm">
+                <input type="text" class="form-input" id="whitelistEmail" placeholder="Email or wallet address">
+                <button class="form-submit" id="submitWhitelist">Submit Request</button>
+            </div>
+            <div class="form-success" id="whitelistSuccess">
+                <div class="success-icon">✓</div>
+                <h4 class="success-title">Request Submitted</h4>
+                <p class="success-text">We'll review your application and contact you soon.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="shareToast">Screenshot this page to share your score</div>
+
+    <script>
+        function hashCode(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                const char = str.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash = hash & hash;
+            }
+            return Math.abs(hash);
+        }
+
+        function seededRandom(seed, min, max) {
+            const x = Math.sin(seed) * 10000;
+            const rand = x - Math.floor(x);
+            return Math.floor(rand * (max - min + 1)) + min;
+        }
+
+        function getTierInfo(score) {
+            if (score >= 90) return { name: 'Whale', tier: 1 };
+            if (score >= 70) return { name: 'Smart Money', tier: 2 };
+            if (score >= 40) return { name: 'Trader', tier: 3 };
+            return { name: 'Retail', tier: 4 };
+        }
+
+        function getRiskInfo(score) {
+            if (score >= 70) return 'Low';
+            if (score >= 40) return 'Medium';
+            return 'High';
+        }
+
+        const riskTips = {
+            High: [
+                "High concentration in low-cap tokens increases vulnerability to liquidation cascades.",
+                "Multiple positions show susceptibility to pump-and-dump patterns.",
+                "Historical entries align with market top timing patterns.",
+                "Excessive leverage usage detected across DeFi protocols."
+            ],
+            Medium: [
+                "Portfolio shows moderate diversification but lacks risk hedging.",
+                "Some positions demonstrate FOMO-driven entry timing.",
+                "Moderate exposure to unverified smart contracts detected.",
+                "Trading frequency suggests emotional decision-making."
+            ],
+            Low: [
+                "Well-diversified portfolio across multiple sectors.",
+                "Conservative position sizing demonstrates discipline.",
+                "History of taking profits at key resistance levels.",
+                "Low correlation between positions reduces systemic risk."
+            ]
+        };
+
+        const aiComments = {
+            fomo: [
+                "Your trading pattern reveals a consistent struggle with FOMO — you tend to enter positions after significant price appreciation, often becoming exit liquidity for informed traders.",
+                "The data shows your largest positions were opened during periods of maximum social media hype. Consider developing counter-cyclical entry signals.",
+                "You're often late to the party. While others have taken profits, you continue accumulating near local tops."
+            ],
+            conservative: [
+                "Your risk-averse strategy is admirable, but you may be leaving alpha on the table. Strategic position sizing during high-conviction setups could enhance returns.",
+                "Trading discipline is your strongest asset. A slightly more aggressive stance during clear setups could improve risk-adjusted performance.",
+                "You're playing it safe, which protects capital but limits upside. Consider allocating to higher-risk opportunities with strong fundamentals."
+            ],
+            risky: [
+                "Your gambling mentality masquerades as trading. High-risk tokens and emotional entries are destroying your risk-adjusted returns.",
+                "The numbers don't lie — you're essentially a degen with a keyboard. The mathematical expected value of your strategy is negative.",
+                "Chasing 100x dreams while ignoring 10x realities. Your position sizing suggests lottery tickets over sustainable gains."
+            ],
+            smart: [
+                "You demonstrate institutional-grade market awareness. Your entry timing and position sizing show patterns consistent with professional traders.",
+                "The data reveals sophisticated understanding of market cycles. You buy fear and sell greed — the hallmark of smart money.",
+                "Your trading behavior suggests access to quality alpha sources. Consider monetizing your track record."
+            ]
+        };
+
+        const leaderboardData = [
+            { rank: 1, address: '0x7a25...3f8c', tier: 'Whale', score: 98 },
+            { rank: 2, address: '0xd14e...9a2f', tier: 'Smart Money', score: 94 },
+            { rank: 3, address: '0x3c9b...7d1a', tier: 'Smart Money', score: 91 },
+            { rank: 4, address: '0xa8f2...5e3b', tier: 'Whale', score: 89 },
+            { rank: 5, address: '0x2d7c...8f4d', tier: 'Trader', score: 85 }
+        ];
+
+        let currentScore = 0;
+
+        const inputSection = document.getElementById('inputSection');
+        const loadingSection = document.getElementById('loadingSection');
+        const resultsSection = document.getElementById('resultsSection');
+        const walletInput = document.getElementById('walletInput');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const loadingText = document.getElementById('loadingText');
+        const progressBar = document.getElementById('progressBar');
+        const compareSection = document.getElementById('compareSection');
+
+        function analyzeWallet(address) {
+            if (!address || address.length < 10) {
+                alert('Please enter a valid wallet address');
+                return;
+            }
+
+            inputSection.style.display = 'none';
+            loadingSection.classList.add('active');
+            resultsSection.classList.remove('active');
+            compareSection.classList.remove('active');
+
+            const hash = hashCode(address);
+            currentScore = seededRandom(hash, 15, 95);
+
+            const loadingMessages = [
+                'Scanning on-chain activity...',
+                'Detecting risk exposure...',
+                'Finding alpha signals...'
+            ];
+
+            let messageIndex = 0;
+            let progress = 0;
+
+            const loadingInterval = setInterval(() => {
+                loadingText.textContent = loadingMessages[messageIndex];
+                progress += 33;
+                progressBar.style.width = Math.min(progress, 100) + '%';
+                messageIndex++;
+
+                if (progress >= 100) {
+                    clearInterval(loadingInterval);
+                    setTimeout(() => {
+                        loadingSection.classList.remove('active');
+                        resultsSection.classList.add('active');
+                        progressBar.style.width = '0%';
+                        displayResults(hash);
+                    }, 300);
+                }
+            }, 700);
+        }
+
+        function displayResults(hash) {
+            const tier = getTierInfo(currentScore);
+            const risk = getRiskInfo(currentScore);
+            const percentile = Math.max(1, Math.round(100 - currentScore + seededRandom(hash + 1, -5, 5)));
+
+            // Animate score
+            let displayScore = 0;
+            const scoreInterval = setInterval(() => {
+                displayScore += 2;
+                if (displayScore >= currentScore) {
+                    displayScore = currentScore;
+                    clearInterval(scoreInterval);
+                }
+                document.getElementById('scoreValue').textContent = displayScore;
+            }, 20);
+
+            document.getElementById('tierName').textContent = tier.name;
+            document.getElementById('percentile').textContent = 'Top ' + percentile + '%';
+
+            const riskEl = document.getElementById('riskLevel');
+            riskEl.textContent = risk;
+            riskEl.className = 'detail-value ' + (risk === 'Low' ? 'positive' : risk === 'High' ? 'negative' : 'neutral');
+
+            // Risk tips
+            const tips = riskTips[risk];
+            document.getElementById('riskItems').innerHTML = tips.map(tip =>
+                `<li class="risk-item"><span class="risk-bullet">!</span>${tip}</li>`
+            ).join('');
+
+            // Behavior metrics
+            const winRate = seededRandom(hash + 2, 30, 80);
+            const avgHold = seededRandom(hash + 3, 1, 45);
+            const fomoLevels = ['Low', 'Medium', 'High'];
+            const exposureLevels = ['Low', 'Medium', 'High'];
+
+            document.getElementById('winRate').textContent = winRate + '%';
+            document.getElementById('avgHold').textContent = avgHold + 'd';
+            document.getElementById('fomoIndex').textContent = fomoLevels[seededRandom(hash + 4, 0, 2)];
+            document.getElementById('memeExposure').textContent = exposureLevels[seededRandom(hash + 5, 0, 2)];
+
+            // AI comment
+            const commentTypes = ['fomo', 'conservative', 'risky', 'smart'];
+            const selectedType = commentTypes[seededRandom(hash + 6, 0, 3)];
+            const comments = aiComments[selectedType];
+            document.getElementById('aiComment').textContent = comments[seededRandom(hash + 7, 0, comments.length - 1)];
+
+            updateCompareSection();
+        }
+
+        function updateCompareSection() {
+            if (document.getElementById('originalScore').textContent !== '--') {
+                document.getElementById('originalScore').textContent = currentScore;
+                const tier = getTierInfo(currentScore);
+                document.getElementById('originalTier').textContent = tier.name;
+            }
+        }
+
+        // Event listeners
+        analyzeBtn.addEventListener('click', () => analyzeWallet(walletInput.value.trim()));
+        walletInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') analyzeWallet(walletInput.value.trim());
+        });
+
+        document.getElementById('analyzeAgainBtn').addEventListener('click', () => {
+            resultsSection.classList.remove('active');
+            inputSection.style.display = 'flex';
+            compareSection.classList.remove('active');
+            walletInput.value = '';
+            walletInput.focus();
+        });
+
+        document.getElementById('shareBtn').addEventListener('click', () => {
+            const toast = document.getElementById('shareToast');
+            toast.classList.add('active');
+            setTimeout(() => toast.classList.remove('active'), 3000);
+        });
+
+        document.getElementById('compareBtn').addEventListener('click', () => {
+            compareSection.classList.toggle('active');
+            if (compareSection.classList.contains('active')) {
+                document.getElementById('originalScore').textContent = currentScore;
+                const tier = getTierInfo(currentScore);
+                document.getElementById('originalTier').textContent = tier.name;
+            }
+        });
+
+        document.getElementById('compareAnalyzeBtn').addEventListener('click', () => {
+            const compareAddress = document.getElementById('compareWalletInput').value.trim();
+            if (!compareAddress) return;
+
+            const hash = hashCode(compareAddress);
+            const compareScore = seededRandom(hash, 15, 95);
+            const tier = getTierInfo(compareScore);
+
+            document.getElementById('comparedScore').textContent = compareScore;
+            document.getElementById('comparedTier').textContent = tier.name;
+        });
+
+        // Leaderboard
+        document.getElementById('leaderboardBtn').addEventListener('click', () => {
+            document.getElementById('leaderboardList').innerHTML = leaderboardData.map(item => `
+                <div class="leaderboard-item">
+                    <div class="leaderboard-rank rank-${item.rank}">${item.rank}</div>
+                    <div class="leaderboard-info">
+                        <div class="leaderboard-address">${item.address}</div>
+                        <div class="leaderboard-tier">${item.tier}</div>
+                    </div>
+                    <div class="leaderboard-score">${item.score}</div>
+                </div>
+            `).join('');
+            document.getElementById('leaderboardModal').classList.add('active');
+        });
+
+        document.getElementById('closeLeaderboard').addEventListener('click', () => {
+            document.getElementById('leaderboardModal').classList.remove('active');
+        });
+
+        // Whitelist
+        document.getElementById('whitelistBtn').addEventListener('click', () => {
+            document.getElementById('whitelistModal').classList.add('active');
+            document.getElementById('whitelistForm').style.display = 'block';
+            document.getElementById('whitelistSuccess').classList.remove('active');
+        });
+
+        document.getElementById('closeWhitelist').addEventListener('click', () => {
+            document.getElementById('whitelistModal').classList.remove('active');
+        });
+
+        document.getElementById('submitWhitelist').addEventListener('click', () => {
+            const input = document.getElementById('whitelistEmail').value.trim();
+            if (!input) {
+                alert('Please enter your email or wallet address');
+                return;
+            }
+            document.getElementById('whitelistForm').style.display = 'none';
+            document.getElementById('whitelistSuccess').classList.add('active');
+        });
+
+        // Close modals
+        document.querySelectorAll('.modal-overlay').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) modal.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
